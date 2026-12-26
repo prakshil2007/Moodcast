@@ -1,0 +1,275 @@
+/* CSS Custom Properties for Default Colors */
+:root {
+    --primary: #4F46E5;
+    --text-primary: #1F2937;
+    --text-secondary: #4B5563;
+    --bg-color: #F3F4F6;
+    --card-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Stunning gradient for the home page */
+.home-bg {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    background-attachment: fixed;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 2rem;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #1e3a8a;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    letter-spacing: -1px;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #3b82f6;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* Glassmorphism Card Style */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+input {
+    padding: 1.2rem 1.5rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+    background: white;
+    color: var(--text-primary);
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+button {
+    padding: 1.2rem;
+    background: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    font-family: 'Outfit', sans-serif;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+}
+
+button:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.error {
+    color: #dc2626;
+    margin-top: 1.5rem;
+    font-weight: 500;
+    background: #fee2e2;
+    padding: 0.8rem;
+    border-radius: 8px;
+    animation: shake 0.4s;
+}
+
+/* Result Page Styles */
+.weather-header {
+    margin-bottom: 2rem;
+}
+
+.weather-header h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.weather-icon {
+    font-size: 5.5rem;
+    margin: 1rem 0;
+    animation: float 4s ease-in-out infinite;
+    text-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.weather-header h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: inherit;
+    opacity: 0.9;
+}
+
+.mood-section {
+    font-size: 1.4rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mood-badge {
+    background: rgba(0,0,0,0.1);
+    padding: 0.6rem 1.4rem;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.suggestion-card {
+    background: rgba(255,255,255,0.7);
+    padding: 1.8rem;
+    border-radius: 20px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.suggestion-card h4 {
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+    color: inherit;
+    font-weight: 700;
+}
+
+.suggestion-card ul {
+    list-style-type: none;
+}
+
+.suggestion-card li {
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.suggestion-card li::before {
+    content: "👍";
+    position: absolute;
+    left: 0;
+    font-size: 0.9rem;
+}
+
+.food-info p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.action-btn {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.btn-back {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #1f2937;
+    padding: 1.2rem 2.5rem;
+    border-radius: 14px;
+    font-weight: 700;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.btn-back:hover {
+    background: #111827;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2.8rem;
+    }
+    
+    .card {
+        padding: 2rem 1.5rem;
+    }
+}

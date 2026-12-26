@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodCast | Result for {{ city }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Dynamic background color depending on weather -->
+    <style>
+        body {
+            background-color: {{ mapping.color }};
+            transition: background-color 0.8s ease-in-out;
+        }
+
+        /* Tweak for dark backgrounds (like thunderstorm) */
+        {% if mapping.color == '#374151' %}
+        body { color: #f9fafb; }
+        .card { 
+            background: rgba(31, 41, 55, 0.85); 
+            color: #fff; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+        }
+        .mood-badge { background: rgba(255, 255, 255, 0.2); }
+        .suggestion-card { background: rgba(255, 255, 255, 0.1); color: #fff;}
+        .btn-back { background: #4f46e5; }
+        .btn-back:hover { background: #4338ca; }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <main class="card glass">
+            
+            <div class="weather-header">
+                <h2>{{ city }}</h2>
+                <div class="weather-icon">{{ mapping.icon }}</div>
+                <h3>{{ temp }}°C | {{ desc }}</h3>
+            </div>
+            
+            <div class="mood-section">
+                <span>Vibe of the day:</span>
+                <span class="mood-badge">{{ mapping.mood }}</span>
+            </div>
+
+            <div class="suggestions">
+                <div class="suggestion-card hover-lift">
+                    <h4>🎯 Activities</h4>
+                    <ul>
+                        {% for act in mapping.activities %}
+                        <li>{{ act }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <div class="suggestion-card hover-lift">
+                    <h4>🍔 Food Match</h4>
+                    <div class="food-info">
+                        <p>{{ mapping.food }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-btn">
+                <a href="/" class="btn-back">Check Another City</a>
+            </div>
+            
+        </main>
+    </div>
+</body>
+</html>

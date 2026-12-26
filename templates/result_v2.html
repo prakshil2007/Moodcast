@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodCast — {{ city }} | {{ mapping.mood }} Vibes</title>
+    <meta name="description" content="Current mood in {{ city }}: {{ mapping.mood }}. {{ desc }} at {{ temp }}°C.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_v2.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{ mapping.icon }}</text></svg>">
+</head>
+<body data-weather="{{ weather_main }}">
+    <!-- Ambient background orbs -->
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+
+    <!-- Particle canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Top brand bar -->
+    <nav class="brand-bar">
+        <a href="/" class="brand-bar__logo" style="text-decoration:none;">⚡ MoodCast</a>
+        <div class="brand-bar__tagline">Weather × Mood Intelligence</div>
+    </nav>
+
+    <div class="app-wrapper">
+        <section class="result-container">
+            <!-- City & Weather Header -->
+            <div class="result-header">
+                <div class="result-header__city">{{ city }}</div>
+                <div class="result-header__icon">{{ mapping.icon }}</div>
+                <div class="result-header__temp">{{ temp }}<span>°C</span></div>
+                <div class="result-header__desc">{{ desc }}</div>
+
+                <!-- Mood Pill -->
+                <div class="mood-pill">
+                    <span>✨</span>
+                    <span>{{ mapping.mood }} Vibes</span>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <!-- Activities Tile -->
+                <div class="info-tile tile-enter stagger-1">
+                    <div class="info-tile__header">
+                        <span class="info-tile__emoji">🎯</span>
+                        <span class="info-tile__title">Activities</span>
+                    </div>
+                    <ul class="info-tile__list">
+                        {% for act in mapping.activities %}
+                        <li>{{ act }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Food Tile -->
+                <div class="info-tile tile-enter stagger-2">
+                    <div class="info-tile__header">
+                        <span class="info-tile__emoji">🍽️</span>
+                        <span class="info-tile__title">Food Match</span>
+                    </div>
+                    <p class="info-tile__text">{{ mapping.food }}</p>
+                </div>
+
+                <!-- Mood Insight Tile -->
+                <div class="info-tile tile-enter stagger-3">
+                    <div class="info-tile__header">
+                        <span class="info-tile__emoji">🧠</span>
+                        <span class="info-tile__title">Mood Insight</span>
+                    </div>
+                    <p class="info-tile__text" id="mood-insight">
+                        {% if mapping.mood == 'Energetic' %}
+                            Your energy is peaking! Channel it into something physical. The sun boosts serotonin — ride the wave!
+                        {% elif mapping.mood == 'Cozy' %}
+                            Rain brings calm introspection. Embrace the softness — slow down, warm up, and nurture yourself.
+                        {% elif mapping.mood == 'Calm' %}
+                            Cloudy skies invite thoughtfulness. It's a perfect canvas for creativity and mindfulness.
+                        {% elif mapping.mood == 'Magical' %}
+                            Snow transforms the world. Let it transform you too — find wonder in the stillness.
+                        {% elif mapping.mood == 'Restless' %}
+                            The air is alive with energy. Use it — move, create, or shake up your routine.
+                        {% elif mapping.mood == 'Reflective' %}
+                            Storms clear the air and the mind. Sit with your thoughts — clarity comes after the thunder.
+                        {% else %}
+                            Tune into how the weather makes you feel. There's wisdom in every forecast.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- Playlist Tile -->
+                <div class="info-tile tile-enter stagger-3">
+                    <div class="info-tile__header">
+                        <span class="info-tile__emoji">🎵</span>
+                        <span class="info-tile__title">Playlist Vibe</span>
+                    </div>
+                    <p class="info-tile__text">
+                        {% if mapping.mood == 'Energetic' %}
+                            Upbeat pop, summer anthems, feel-good indie
+                        {% elif mapping.mood == 'Cozy' %}
+                            Lo-fi beats, acoustic soul, jazz café
+                        {% elif mapping.mood == 'Calm' %}
+                            Ambient electronic, classical piano, chillwave
+                        {% elif mapping.mood == 'Magical' %}
+                            Dream pop, cinematic orchestral, winter folk
+                        {% elif mapping.mood == 'Restless' %}
+                            Alt-rock, electronic dance, high-energy hip-hop
+                        {% elif mapping.mood == 'Reflective' %}
+                            Post-rock, moody synthwave, deep ambient
+                        {% else %}
+                            Chill vibes, world music, eclectic mix
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Center -->
+            <div class="action-center">
+                <a href="/" class="btn-new-search">
+                    <span>←</span>
+                    <span>Search Another City</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <div class="footer">Built with ☕ and curiosity</div>
+
+    <!-- Particle background script — weather-aware -->
+    <script>
+    (function() {
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const weather = document.body.dataset.weather || 'Clear';
+
+        // Weather-based particle config
+        const weatherConfig = {
+            Clear:       { count: 40,  color: '252, 211, 77',   speed: 0.2,  size: 1.2 },
+            Rain:        { count: 80,  color: '96, 165, 250',   speed: 2,    size: 0.8 },
+            Drizzle:     { count: 60,  color: '147, 197, 253',  speed: 1.2,  size: 0.6 },
+            Clouds:      { count: 30,  color: '148, 163, 184',  speed: 0.15, size: 1.8 },
+            Snow:        { count: 70,  color: '226, 232, 240',  speed: 0.5,  size: 2 },
+            Thunderstorm:{ count: 50,  color: '167, 139, 250',  speed: 0.6,  size: 1 },
+            Mist:        { count: 25,  color: '110, 231, 183',  speed: 0.1,  size: 2.5 },
+            Haze:        { count: 25,  color: '110, 231, 183',  speed: 0.1,  size: 2.5 }
+        };
+
+        const config = weatherConfig[weather] || weatherConfig.Clear;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticle() {
+            const isRain = weather === 'Rain' || weather === 'Drizzle';
+            const isSnow = weather === 'Snow';
+
+            return {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * config.size + 0.3,
+                speedX: isRain ? (Math.random() - 0.5) * 0.3 : (isSnow ? (Math.random() - 0.5) * 0.5 : (Math.random() - 0.5) * config.speed),
+                speedY: isRain ? config.speed + Math.random() * 2 : (isSnow ? config.speed * (0.5 + Math.random()) : (Math.random() - 0.5) * config.speed),
+                opacity: Math.random() * 0.5 + 0.1,
+                wobble: Math.random() * Math.PI * 2
+            };
+        }
+
+        function init() {
+            resize();
+            particles = [];
+            for (let i = 0; i < config.count; i++) {
+                particles.push(createParticle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                if (weather === 'Snow') {
+                    p.wobble += 0.02;
+                    p.x += Math.sin(p.wobble) * 0.3 + p.speedX * 0.2;
+                } else {
+                    p.x += p.speedX;
+                }
+                p.y += p.speedY;
+
+                // Wrap
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+                if (p.y < -10) p.y = canvas.height + 10;
+                if (p.y > canvas.height + 10) p.y = -10;
+
+                ctx.beginPath();
+                if (weather === 'Rain' || weather === 'Drizzle') {
+                    // Rain streaks
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p.x - p.speedX * 2, p.y - 8);
+                    ctx.strokeStyle = `rgba(${config.color}, ${p.opacity})`;
+                    ctx.lineWidth = p.radius * 0.5;
+                    ctx.stroke();
+                } else {
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${config.color}, ${p.opacity})`;
+                    ctx.fill();
+                }
+            });
+
+            // Lightning flash for thunderstorms
+            if (weather === 'Thunderstorm' && Math.random() < 0.003) {
+                ctx.fillStyle = 'rgba(167, 139, 250, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
+            // Connections for non-rain
+            if (weather !== 'Rain' && weather !== 'Drizzle' && weather !== 'Snow') {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 100) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(${config.color}, ${0.04 * (1 - dist / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        init();
+        animate();
+    })();
+    </script>
+</body>
+</html>
